@@ -129,9 +129,20 @@
   });
 
   /* ---------- Auxiliares de conteúdo ---------- */
+  /* Módulos na ordem da rota do cientista de dados; os que não estão na rota vêm depois. */
+  function ordemDaRota() {
+    const lista = [];
+    (Ensaio.rota || []).filter((e) => !e.paralela).forEach((e) => e.modulos.forEach((id) => {
+      const m = Ensaio.modulesById[id];
+      if (m && !lista.includes(m)) lista.push(m);
+    }));
+    return lista.concat(Ensaio.modules.filter((m) => !lista.includes(m)));
+  }
+
   function nextLesson() {
     const ultima = Store.state.ultimaTrilha;
-    const ordem = Ensaio.modules.slice().sort((a, b) => (a.trilha === ultima ? 0 : 1) - (b.trilha === ultima ? 0 : 1) || a.index - b.index);
+    const base = ordemDaRota();
+    const ordem = base.slice().sort((a, b) => (a.trilha === ultima ? 0 : 1) - (b.trilha === ultima ? 0 : 1) || base.indexOf(a) - base.indexOf(b));
     for (const m of ordem) {
       if (!Store.isUnlocked(m)) continue;
       for (const l of m.licoes) if (!Store.lessonStatus(l).done) return l;
@@ -150,6 +161,45 @@
   function fmtDate(iso) {
     const [y, m, d] = iso.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  }
+
+  /* ---------- Rota do cientista de dados ---------- */
+  function rotaEtapas() {
+    return (Ensaio.rota || []).map((e) => {
+      const mods = e.modulos.map((id) => Ensaio.modulesById[id]).filter(Boolean);
+      let total = 0, feitas = 0, prontos = 0;
+      mods.forEach((m) => {
+        const st = Store.moduleStatus(m);
+        total += st.lessonsTotal;
+        feitas += st.lessonsDone;
+        if (st.done) prontos++;
+      });
+      const prox = mods.find((m) => !Store.moduleStatus(m).done) || mods[0];
+      return Object.assign({}, e, { mods, prox, prontos, pct: total ? feitas / total : 0, done: mods.length > 0 && prontos === mods.length });
+    }).filter((e) => e.mods.length);
+  }
+
+  function rotaCard(kicker) {
+    const etapas = rotaEtapas();
+    if (!etapas.length) return "";
+    const atual = etapas.find((e) => !e.paralela && !e.done) || null;
+    let n = 0;
+    const itens = etapas.map((e) => {
+      const num = e.paralela ? "+" : String(++n);
+      const estado = e.done ? "concluída" : e === atual ? "etapa atual" : e.paralela ? "em paralelo" : e.pct > 0 ? "em andamento" : "a seguir";
+      const tag = e.done ? "tag tag-ok" : e === atual ? "tag tag-hl" : "tag";
+      const cls = e.done ? " is-done" : e === atual ? " is-current" : "";
+      return '<li class="route-step' + cls + '"><a href="#/modulo/' + e.prox.id + '" class="route-link">' +
+        '<span class="route-n" aria-hidden="true">' + (e.done ? icon("check", 18) : num) + "</span>" +
+        '<span class="route-main"><span class="route-title">' + esc(e.titulo) + ' <span class="' + tag + '">' + estado + "</span></span>" +
+        '<span class="route-sum">' + esc(e.texto) + "</span>" +
+        '<span class="module-meta">' + e.prontos + "/" + e.mods.length + " módulos · " + Math.round(e.pct * 100) + "% das lições" +
+        (e.done ? "" : " · próximo: " + esc(e.prox.trilhaObj.titulo + " " + e.prox.numero + ", " + e.prox.titulo)) + "</span>" +
+        bar(e.pct, "Lições concluídas na etapa " + e.titulo) + "</span></a></li>";
+    }).join("");
+    return '<section class="card route" aria-labelledby="rota-h"><p class="card-kicker">' + esc(kicker) + '</p><h2 id="rota-h">Rota do cientista de dados</h2>' +
+      '<p class="muted">A ordem recomendada para chegar ao Machine Learning com uma base sólida. As trilhas continuam abertas: você pode adiantar qualquer uma.</p>' +
+      '<ol class="route-steps">' + itens + "</ol></section>";
   }
 
   /* ========== Hoje ========== */
@@ -177,7 +227,7 @@
     main.innerHTML =
       '<div class="page">' +
       '<header class="page-head"><p class="kicker">' + esc(fmtDate(Store.today())) + "</p><h1>Caderno de hoje</h1></header>" +
-      (first ? '<div class="card intro prose"><p><strong>Bem-vindo ao Level Code.</strong> Cada lição é uma página do caderno: uma anotação curta, um experimento que você roda aqui mesmo, um erro comum e quatro exercícios corrigidos automaticamente.</p><p>Já sabe parte do conteúdo? Em <a href="#/trilhas">Trilhas</a>, cada módulo tem um <strong>teste de nivelamento</strong> para pular o que você domina.</p></div>' : "") +
+      (first ? '<div class="card intro prose"><p><strong>Bem-vindo ao Level Code.</strong> O caderno segue uma rota para formar cientistas de dados: Python, manipulação de dados e SQL, Estatística e Machine Learning, com Linux e Git como ferramentas de apoio. Cada lição é uma página do caderno: uma anotação curta, um experimento que você roda aqui mesmo, um erro comum e quatro exercícios corrigidos automaticamente.</p><p>Já sabe parte do conteúdo? Em <a href="#/trilhas">Trilhas</a>, cada módulo tem um <strong>teste de nivelamento</strong> para pular o que você domina.</p></div>' : "") +
       '<div class="grid-2">' +
       '<section class="card card-continue">' + cont + "</section>" +
       '<section class="card"><p class="card-kicker">Meta do dia</p><div class="goal-num"><span class="big">' + Math.min(tx, goal) + '</span><span class="muted"> / ' + goal + " XP</span></div>" +
@@ -188,17 +238,18 @@
       (due ? '<a class="btn btn-primary" href="#/revisar">' + icon("revisar", 16) + " Revisar agora</a>" : '<p class="muted small">Nada pendente hoje.</p>') + "</section>" +
       '<section class="card"><p class="card-kicker">Nível ' + lv.n + '</p><h2 class="serif">' + esc(lv.nome) + "</h2>" + bar(lv.pct, "Progresso no nível", "bar-lg") +
       '<p class="muted">' + s.xp + " XP no total" + (lv.next ? " · faltam " + lv.faltam + " para " + esc(lv.next.nome) : "") + "</p></section>" +
-      "</div></div>";
+      "</div>" + rotaCard("Seu objetivo") + "</div>";
   }
 
   /* ========== Trilhas ========== */
   function viewTrilhas() {
     let h = '<div class="page"><header class="page-head"><p class="kicker">Índice</p><h1>Trilhas</h1><p class="lead">' + Ensaio.trilhas.length + " trilhas. Cada uma tem os seus módulos, desbloqueados em ordem, e um teste de nivelamento por módulo para pular o que você já domina.</p></header>";
+    h += rotaCard("Caminho recomendado");
     h += '<nav class="track-jump" aria-label="Ir para a trilha">' + Ensaio.trilhas.map((t) => '<a class="btn btn-ghost" href="#trilha-' + t.id + '" data-trilha="' + t.id + '">' + esc(t.titulo) + "</a>").join("") + "</nav>";
     Ensaio.trilhas.forEach((t) => {
       const c = Ensaio.contagem(t.id);
       const feitos = t.modulos.filter((m) => Store.moduleStatus(m).done).length;
-      h += '<section class="track" id="trilha-' + t.id + '" aria-labelledby="th-' + t.id + '"><header class="track-head"><h2 id="th-' + t.id + '">' + esc(t.titulo) + '</h2><p class="muted">' + esc(t.resumo || "") + '</p><p class="module-meta">' + c.modulos + " módulos · " + c.licoes + " lições · " + c.exercicios + " exercícios · " + c.desafios + " desafios · " + feitos + " concluído" + (feitos === 1 ? "" : "s") + '</p></header><ol class="modules">';
+      h += '<section class="track" id="trilha-' + t.id + '" aria-labelledby="th-' + t.id + '"><header class="track-head"><h2 id="th-' + t.id + '">' + esc(t.titulo) + '</h2><p class="muted">' + esc(t.resumo || "") + "</p>" + (t.antes ? '<p class="muted small">Antes desta trilha, recomendamos: ' + esc(t.antes) + "</p>" : "") + '<p class="module-meta">' + c.modulos + " módulos · " + c.licoes + " lições · " + c.exercicios + " exercícios · " + c.desafios + " desafios · " + feitos + " concluído" + (feitos === 1 ? "" : "s") + '</p></header><ol class="modules">';
       t.modulos.forEach((m) => {
       const st = Store.moduleStatus(m);
       const un = Store.isUnlocked(m);

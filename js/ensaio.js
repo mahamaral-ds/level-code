@@ -17,7 +17,18 @@
     modules: [],
     trilhas: [],
     bancos: {},
+    dados: {},
     erros: [],
+
+    /* Arquivos de dados compartilhados (content/dados-ds.js), escolhidos pelo nome. */
+    arquivosDS(...nomes) {
+      const o = {};
+      nomes.forEach((n) => {
+        if (!(n in this.dados)) throw new Error("Conjunto de dados não encontrado: " + n);
+        o[n] = this.dados[n];
+      });
+      return o;
+    },
 
     trilha(def) {
       this.trilhas.push(Object.assign({ linguagem: "python" }, def));

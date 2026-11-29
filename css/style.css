@@ -225,6 +225,21 @@ main { padding: 20px var(--gutter) 96px; outline: none; }
 .module-row.is-locked .module-title, .module-row.is-locked .module-n { color: var(--ink-3); }
 .module-row.is-done .module-n { color: var(--ok); }
 
+/* ---------- Rota do cientista de dados ---------- */
+.route { border-left: 4px solid var(--hl); }
+.route-steps { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+.route-step { border-bottom: 1px dashed var(--rule-strong); }
+.route-step:last-child { border-bottom: 0; }
+.route-link { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 12px 2px; text-decoration: none; color: inherit; }
+.route-link:hover { background: var(--paper); text-decoration: none; }
+.route-n { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--ink); border-radius: 50%; font-family: var(--f-mono); font-size: .9rem; color: var(--ink-2); }
+.route-step.is-current .route-n { background: var(--hl); color: var(--hl-ink); border-color: var(--hl-ink); }
+.route-step.is-done .route-n { color: var(--ok); border-color: var(--ok); }
+.route-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.route-title { font-family: var(--f-title); font-size: 1.15rem; }
+.route-sum { color: var(--ink-2); font-size: .92rem; }
+.route-main .bar { margin-top: 4px; max-width: 320px; height: 6px; }
+
 .placement-card { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .placement-card > div:nth-child(2) { flex: 1; min-width: 220px; }
 .placement-card p { margin: 0; }

@@ -1,7 +1,7 @@
 {
   "name": "Level Code · Caderno de estudos",
   "short_name": "Level Code",
-  "description": "Caderno de estudos com prática, exercícios corrigidos e revisão espaçada.",
+  "description": "Caderno de estudos para se tornar cientista de dados: Python, SQL, Estatística, Machine Learning, Linux e Git.",
   "lang": "pt-BR",
   "start_url": "./index.html#/hoje",
   "scope": "./",

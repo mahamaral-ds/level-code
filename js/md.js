@@ -2,6 +2,7 @@
  * Markdown mínimo para textos das lições.
  * Aceita uma string ou uma lista de blocos. Cada bloco pode ser:
  *   - "texto" (parágrafo), "- item" (lista), "1. item" (lista numerada), "> nota" (destaque)
+ *   - "texto:\n- item\n- item" (parágrafo seguido de lista, num bloco só)
  *   - { codigo: r`...` } bloco de código estático com destaque de sintaxe
  * Inline: `código`, **negrito**, *itálico*.
  */
@@ -50,7 +51,7 @@
       if (list) html += "</" + list + ">";
       list = null;
     };
-    blocks.forEach((b) => {
+    const bloco = (b) => {
       if (b && typeof b === "object" && b.codigo != null) {
         close();
         html += highlight(b.codigo, modo);
@@ -58,6 +59,12 @@
       }
       const t = String(b).trim();
       if (!t) return;
+      // Um bloco com itens em linhas próprias ("texto:\n- item\n- item") vira parágrafo + lista
+      const linhas = t.split("\n");
+      if (linhas.length > 1 && linhas.slice(1).some((l) => /^\s*(-|\d+\.)\s+/.test(l))) {
+        linhas.forEach(bloco);
+        return;
+      }
       let m;
       if ((m = t.match(/^-\s+([\s\S]*)$/))) {
         if (list !== "ul") { close(); html += "<ul>"; list = "ul"; }
@@ -72,7 +79,8 @@
         close();
         html += "<p>" + inline(t) + "</p>";
       }
-    });
+    };
+    blocks.forEach(bloco);
     close();
     return html;
   }

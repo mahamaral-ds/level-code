@@ -324,7 +324,15 @@
     const lessonsNoHints = Object.values(state.lessons).filter((l) => l.done && l.noHints).length;
     const doneModules = Ensaio.modules.filter((m) => moduleStatus(m).done).map((m) => m.id);
     const doneTracks = Ensaio.trilhas.filter((t) => t.modulos.length && t.modulos.every((m) => doneModules.includes(m.id))).map((t) => t.id);
-    const sqlSolved = Object.keys(state.ex).filter((id) => state.ex[id].solved && Ensaio.items[id] && Ensaio.items[id].module.trilha === "sql").length;
+    const solvedTrack = {};
+    Object.keys(state.ex).forEach((id) => {
+      if (!state.ex[id].solved || !Ensaio.items[id]) return;
+      const t = Ensaio.items[id].module.trilha;
+      solvedTrack[t] = (solvedTrack[t] || 0) + 1;
+    });
+    const sqlSolved = solvedTrack.sql || 0;
+    const rotaPrincipal = (Ensaio.rota || []).filter((e) => !e.paralela).flatMap((e) => e.modulos).filter((id) => Ensaio.modulesById[id]);
+    const rotaCompleta = rotaPrincipal.length > 0 && rotaPrincipal.every((id) => doneModules.includes(id));
     return {
       solved,
       firstTry,
@@ -334,6 +342,8 @@
       doneModules,
       doneTracks,
       sqlSolved,
+      solvedTrack,
+      rotaCompleta,
       modulesDone: doneModules.length,
       modulesTotal: Ensaio.modules.length,
       bestStreak: Math.max(state.bestStreak, streak()),

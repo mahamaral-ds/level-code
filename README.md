@@ -1,6 +1,6 @@
 # Level Code · Caderno de estudos
 
-Um caderno de estudos gamificado que roda inteiro no navegador, inclusive no celular. Hoje são quatro trilhas: **Python**, do básico à ciência de dados; **SQL**, num banco fictício de compras; **Linux e terminal**; e **Git e GitHub**. O código é executado com o [Pyodide](https://pyodide.org) (Python e SQLite no navegador), e as trilhas de terminal usam um bash, um Git e um GitHub simulados, também no navegador. Os exercícios são corrigidos por testes automáticos e o progresso fica salvo no próprio navegador. Não há servidor nem login.
+Um caderno de estudos gamificado que roda inteiro no navegador, inclusive no celular. O objetivo é preparar um **cientista de dados**. São seis trilhas: **Python**, **SQL**, **Estatística**, **Machine Learning**, **Linux e terminal** e **Git e GitHub**, organizadas numa rota recomendada. O código é executado com o [Pyodide](https://pyodide.org) (Python, SQLite, NumPy, pandas, SciPy, statsmodels e scikit-learn no navegador), e as trilhas de terminal usam um bash, um Git e um GitHub simulados, também no navegador. Os exercícios são corrigidos por testes automáticos e o progresso fica salvo no próprio navegador. Não há servidor nem login.
 
 ## Como abrir
 
@@ -30,7 +30,19 @@ Limpar os dados do navegador apaga o progresso. Exporte de vez em quando.
 
 ## Trilhas
 
-Cada lição tem quatro partes: **I. Anotação** (explicação curta), **II. Experimento** (exemplo executável e editável), **III. Erro comum** (que dá para executar e ver o erro acontecer) e **IV. Exercícios** (4 por lição, de tipos variados). Cada módulo termina com desafios mais próximos do dia a dia de um analista de dados. Cada trilha tem os seus próprios módulos e desbloqueio, e você pode estudar as duas em paralelo.
+Cada lição tem quatro partes: **I. Anotação** (explicação curta), **II. Experimento** (exemplo executável e editável), **III. Erro comum** (que dá para executar e ver o erro acontecer) e **IV. Exercícios** (4 por lição, de tipos variados). Cada módulo termina com desafios mais próximos do dia a dia de um cientista de dados. Cada trilha tem os seus próprios módulos e desbloqueio, e você pode estudar várias em paralelo.
+
+### Rota do cientista de dados
+
+As telas **Hoje** e **Trilhas** mostram a rota recomendada, com o progresso de cada etapa, e a próxima lição sugerida segue essa ordem:
+
+1. **Programar em Python**: Python, módulos 1 a 6.
+2. **Manipular dados**: Python para dados (módulo 7) e a trilha de SQL.
+3. **Estatística**: a trilha de Estatística.
+4. **Machine Learning**: a trilha de Machine Learning.
+5. **Ferramentas de trabalho**, em paralelo: Linux e terminal, Git e GitHub e Python, módulo 8.
+
+A rota é uma recomendação: todas as trilhas continuam abertas. Ela fica em `content/trilhas.js` (`Ensaio.rota`).
 
 ### Python
 
@@ -59,6 +71,32 @@ Os exercícios rodam num banco SQLite fictício de compras, com as tabelas `forn
 | 5 | Modelar e modificar: CREATE TABLE e restrições, INSERT, UPDATE, DELETE, transações, índices, views e SQL no Python | 5 | 20 | 2 |
 | | **Total** | **25** | **100** | **10** |
 
+### Estatística
+
+Usa NumPy, pandas, SciPy (`scipy.stats`) e statsmodels sobre dados fictícios de compras e logística: 300 entregas de fornecedores, um teste A/B de checkout e um ano de vendas diárias.
+
+| # | Módulo | Lições | Exercícios | Desafios |
+|---|---|---|---|---|
+| 1 | Estatística descritiva e análise exploratória: tendência central, dispersão, quantis e outliers, correlação | 4 | 16 | 2 |
+| 2 | Probabilidade e distribuições: simulação, probabilidade condicional e Bayes, binomial, Poisson, normal, Monte Carlo | 4 | 16 | 2 |
+| 3 | Inferência: Teorema Central do Limite, intervalos de confiança (t, proporção, bootstrap), testes de hipótese, testes A/B | 4 | 16 | 2 |
+| 4 | Regressão e séries temporais: regressão simples e múltipla (statsmodels), diagnóstico, médias móveis e previsões de base | 4 | 16 | 2 |
+| | **Total** | **16** | **64** | **8** |
+
+### Machine Learning
+
+Usa scikit-learn, com bases fictícias de entregas, de 600 clientes (cancelamento) e de 48 fornecedores (segmentação).
+
+| # | Módulo | Lições | Exercícios | Desafios |
+|---|---|---|---|---|
+| 1 | Fundamentos: fit/predict, treino e teste, overfitting, métricas de regressão e baseline, pré-processamento e vazamento | 4 | 16 | 2 |
+| 2 | Modelos supervisionados: Ridge e Lasso, regressão logística, árvores de decisão, Random Forest e Gradient Boosting | 4 | 16 | 2 |
+| 3 | Avaliação e ajuste: matriz de confusão, precisão e recall, ROC e AUC, limiar pelo custo, validação cruzada, pipelines e GridSearchCV | 4 | 16 | 2 |
+| 4 | Não supervisionado e projeto: K-means, PCA, engenharia de atributos, interpretação, salvar o modelo e projeto de ponta a ponta | 4 | 16 | 2 |
+| | **Total** | **16** | **64** | **8** |
+
+> A primeira execução com SciPy, statsmodels ou scikit-learn baixa esses pacotes (alguns MB) e demora alguns segundos. Depois eles ficam guardados no navegador. Códigos que usam essas bibliotecas têm um tempo limite maior (40 segundos).
+
 ### Linux e terminal
 
 Os exercícios rodam num terminal bash simulado, com uma pasta pessoal (`/home/analista`) preparada para cada lição. A saída aparece como num terminal de verdade, e a correção confere o estado final das pastas e dos arquivos.
@@ -85,7 +123,7 @@ O Git simulado responde com as mesmas mensagens do Git de verdade (em inglês). 
 
 > O terminal simulado cobre os comandos e opções mais usados, mas não tudo. Alguns recursos ficam de fora, como `git rebase`, editores interativos (nano, vim), rede (curl) e `sudo`. Quando um comando não é suportado, o terminal avisa.
 
-**No total:** 4 trilhas, 21 módulos, 108 lições, 432 exercícios e 43 desafios.
+**No total:** 6 trilhas, 29 módulos, 140 lições, 560 exercícios e 59 desafios.
 
 Os tipos de exercício são: múltipla escolha, prever a saída, completar o código, corrigir um código com erro e escrever do zero. Os de código são corrigidos por testes, e cada teste que falha explica o que era esperado.
 
@@ -114,7 +152,7 @@ Refazer um exercício já resolvido não dá XP. Dicas são progressivas: a prim
 
 **Repetição espaçada:** cada exercício resolvido volta para revisão em 1 dia. A cada acerto na revisão, o intervalo cresce para 3, 7, 15 e 30 dias. Se você errar, ele volta para o começo: reaparece no dia seguinte.
 
-**Conquistas:** 22 marcos, entre eles primeiro acerto, primeira lição, primeiro módulo, 10 acertos de primeira, 50, 100 e 200 exercícios, sequências de 3, 7 e 30 dias, 25 e 100 revisões, primeiro desafio, nível 5, primeira consulta SQL, trilha de SQL completa e módulos concluídos em duas trilhas.
+**Conquistas:** 27 marcos, entre eles primeiro acerto, primeira lição, primeiro módulo, 10 acertos de primeira, 50, 100 e 200 exercícios, sequências de 3, 7 e 30 dias, 25 e 100 revisões, primeiro desafio, nível 5, primeira consulta SQL, primeiro exercício de Estatística, primeiro modelo de Machine Learning, trilhas de SQL, Estatística e Machine Learning completas, módulos concluídos em duas trilhas e **Cientista de dados**, por concluir as quatro etapas principais da rota.
 
 O painel **Progresso** mostra XP, nível, sequência, atividade das últimas 16 semanas, taxa de acerto por módulo, temas que precisam de reforço (lições com menos de 65% de acerto) e conquistas.
 
@@ -134,7 +172,8 @@ Ciência de dados é trabalho experimental: hipótese, ensaio, observação e an
 
 O conteúdo fica em `content/`, separado do código do app:
 
-- `content/trilhas.js` declara as trilhas (`Ensaio.trilha({ id, titulo, linguagem, resumo, ordem })`). A linguagem pode ser `"python"` ou `"sql"`.
+- `content/trilhas.js` declara as trilhas (`Ensaio.trilha({ id, titulo, linguagem, resumo, ordem, antes })`) e a rota recomendada (`Ensaio.rota`). A linguagem pode ser `"python"`, `"sql"` ou `"shell"`; `antes` é um texto opcional com o que estudar antes.
+- `content/dados-ds.js` guarda os conjuntos de dados fictícios das trilhas de Estatística e Machine Learning. Um módulo usa `arquivos: Ensaio.arquivosDS("entregas.csv", "clientes.csv")`. Os dados são gerados por `ferramentas/gerar_dados.py` (sementes fixas): `python ferramentas/gerar_dados.py content/dados-ds.js`.
 - `content/sql-banco.js` registra o banco de compras (`Ensaio.banco("compras", ...)`) usado pela trilha de SQL.
 - Cada módulo é um arquivo que chama `Ensaio.modulo(...)` e diz a qual trilha pertence:
 
@@ -147,7 +186,7 @@ Ensaio.modulo((r) => ({          // r é String.raw: use r`...` para blocos de c
   licoes: [{
     id: "minha-licao",                       // não mude depois de publicar: o progresso usa esse id
     titulo: "Título da lição",
-    explicacao: ["Parágrafo com `código` e **destaque**.", "- item de lista", "> nota"],
+    explicacao: ["Parágrafo com `código` e **destaque**.", "- item de lista", "Texto:\n- item\n- item", "> nota"],
     exemplo: r`print("olá")`,
     erro: { codigo: r`print(x)`, explicacao: "Por que isso dá erro." },
     exercicios: [
@@ -169,6 +208,7 @@ Ensaio.modulo((r) => ({          // r é String.raw: use r`...` para blocos de c
 - **IDs:** os exercícios são identificados pela posição dentro da lição. Para não bagunçar o progresso salvo, acrescente exercícios novos no fim da lista.
 - **Módulo novo:** crie o arquivo em `content/` e acrescente uma linha `<script src="content/...">` em `index.html` e em `validar.html`.
 - **Trilha nova:** acrescente a trilha em `content/trilhas.js` e crie os módulos com `trilha: "id-da-trilha"`.
+- **Pacotes:** o app instala os pacotes do Pyodide a partir dos `import` do código e dos testes (scipy, statsmodels, sklearn…). Funções do pandas que dependem do SciPy sem importá-lo (como `corr(method='spearman')`) também são reconhecidas.
 
 ### Exercícios de SQL
 
@@ -201,14 +241,18 @@ index.html            app
 validar.html          validador de conteúdo
 abrir.bat             atalho para abrir no Windows
 sw.js                 funcionamento sem internet
-content/trilhas.js    trilhas (Python, SQL)
+content/trilhas.js    trilhas e rota do cientista de dados
 content/sql-banco.js  banco fictício de compras para a trilha de SQL
+content/dados-ds.js   dados fictícios de Estatística e Machine Learning
 content/m1…m8-*.js    trilha de Python: lições, exercícios e desafios (dados)
 content/s1…s5-*.js    trilha de SQL
+content/e1…e4-*.js    trilha de Estatística
+content/ml1…ml4-*.js  trilha de Machine Learning
 content/l1…l4-*.js    trilha de Linux e terminal
 content/g1…g4-*.js    trilha de Git e GitHub
 js/minishell.py       terminal bash simulado
 js/minigit.py         Git e GitHub (gh) simulados
+ferramentas/gerar_dados.py  gera content/dados-ds.js
 js/ensaio.js          registro e índice do conteúdo
 js/runner.js          Python e SQLite no navegador (Pyodide em Web Worker, com tempo limite)
 js/exercise.js        componente de exercício (tipos, dicas, solução, XP)

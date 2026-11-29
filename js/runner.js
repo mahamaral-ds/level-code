@@ -8,12 +8,15 @@
 
   const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
   const TIMEOUT_MS = 12000;
+  const TIMEOUT_PESADO_MS = 40000; // scikit-learn, scipy e statsmodels demoram mais para importar
+  const PESADO = /\b(sklearn|statsmodels|scipy)\b/;
 
   const HARNESS = String.raw`
 import sys, io, json, traceback, ast, re, os, base64, inspect, builtins, warnings
 os.environ["MPLBACKEND"] = "AGG"
 warnings.filterwarnings("ignore", message=".*non-interactive.*")
 warnings.filterwarnings("ignore", message=".*FigureCanvasAgg.*")
+warnings.filterwarnings("ignore", message=r"(?s).*Pyarrow will become a required dependency.*")
 
 _DICAS = {
     "NameError": "Um nome foi usado antes de ser definido. Confira a grafia (Python diferencia maiúsculas de minúsculas) e se a variável foi criada antes desta linha.",
@@ -26,7 +29,7 @@ _DICAS = {
     "IndexError": "A posição pedida não existe. Índices começam em 0 e vão até len(...) - 1.",
     "ZeroDivisionError": "Divisão por zero. Verifique o divisor antes de dividir.",
     "AttributeError": "Esse objeto não tem o atributo ou método usado. Confira o tipo do objeto e a grafia do método.",
-    "ModuleNotFoundError": "Módulo não encontrado. No navegador estão disponíveis a biblioteca padrão e pacotes como numpy, pandas e matplotlib.",
+    "ModuleNotFoundError": "Módulo não encontrado. No navegador estão disponíveis a biblioteca padrão e pacotes como numpy, pandas, matplotlib, scipy, statsmodels e scikit-learn (importado como sklearn).",
     "ImportError": "Não foi possível importar esse nome. Confira se ele existe no módulo indicado.",
     "FileNotFoundError": "Arquivo não encontrado. Confira o nome e a extensão; os arquivos disponíveis aparecem acima do editor.",
     "RecursionError": "A função chamou a si mesma vezes demais. Falta um caso base que pare a recursão?",
@@ -384,6 +387,10 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
           messageCallback: (m) => { if (/Loading/.test(m)) postMessage({ type: "status", id, text: m }); },
           errorCallback: () => {},
         });
+        // pandas usa o SciPy por dentro em algumas funções, sem import explícito
+        if (/spearman|kendall|interpolate\\(\\s*method=["'](?:spline|polynomial)/.test(all)) {
+          await py.loadPackage("scipy", { messageCallback: (m) => { if (/Loading/.test(m)) postMessage({ type: "status", id, text: m }); }, errorCallback: () => {} });
+        }
         postMessage({ type: "started", id });
         const fn = py.globals.get("_ensaio_run");
         const res = await fn(code, JSON.stringify(tests || []), JSON.stringify(stdin || []), JSON.stringify(files || {}));
@@ -426,7 +433,7 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
           const p = pending[m.id];
           if (p) {
             if (p.onStatus) p.onStatus("Executando…");
-            p.timer = setTimeout(() => timeout(m.id), TIMEOUT_MS);
+            p.timer = setTimeout(() => timeout(m.id), p.limite || TIMEOUT_MS);
           }
         } else if (m.type === "result") {
           const p = pending[m.id];
@@ -453,6 +460,7 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
 
   function timeout(id) {
     const p = pending[id];
+    const limite = (p && p.limite) || TIMEOUT_MS;
     if (!p) return;
     delete pending[id];
     worker.terminate();
@@ -465,7 +473,7 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
       out: "",
       error: {
         type: "Tempo esgotado",
-        message: "O código passou de " + TIMEOUT_MS / 1000 + " segundos e foi interrompido.",
+        message: "O código passou de " + limite / 1000 + " segundos e foi interrompido.",
         tip: "Provavelmente há um laço que nunca termina. Confira a condição do while e se a variável de controle muda a cada volta.",
       },
       tests: [],
@@ -517,7 +525,8 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
       };
     }
     return new Promise((resolve) => {
-      pending[id] = { resolve, onStatus: opts.onStatus, timer: null };
+      const pesado = PESADO.test(String(opts.code || "") + (opts.tests || []).map((t) => t[0]).join(" "));
+      pending[id] = { resolve, onStatus: opts.onStatus, timer: null, limite: pesado ? TIMEOUT_PESADO_MS : TIMEOUT_MS };
       worker.postMessage({ id, code: opts.code || "", tests: opts.tests || [], stdin: opts.stdin || [], files: opts.files || {}, linguagem: opts.linguagem || "python", banco: opts.banco || "", setup: opts.setup || "", fonte });
     });
   }
