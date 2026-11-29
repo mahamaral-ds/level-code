@@ -9,7 +9,7 @@
   const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
   const TIMEOUT_MS = 12000;
   const TIMEOUT_PESADO_MS = 40000; // scikit-learn, scipy e statsmodels demoram mais para importar
-  const PESADO = /\b(sklearn|statsmodels|scipy)\b/;
+  const PESADO = /\b(sklearn|statsmodels|scipy|seaborn)\b/;
 
   const HARNESS = String.raw`
 import sys, io, json, traceback, ast, re, os, base64, inspect, builtins, warnings
@@ -29,7 +29,7 @@ _DICAS = {
     "IndexError": "A posição pedida não existe. Índices começam em 0 e vão até len(...) - 1.",
     "ZeroDivisionError": "Divisão por zero. Verifique o divisor antes de dividir.",
     "AttributeError": "Esse objeto não tem o atributo ou método usado. Confira o tipo do objeto e a grafia do método.",
-    "ModuleNotFoundError": "Módulo não encontrado. No navegador estão disponíveis a biblioteca padrão e pacotes como numpy, pandas, matplotlib, scipy, statsmodels e scikit-learn (importado como sklearn).",
+    "ModuleNotFoundError": "Módulo não encontrado. No navegador estão disponíveis a biblioteca padrão e pacotes como numpy, pandas, matplotlib, scipy, statsmodels, scikit-learn (importado como sklearn) e seaborn.",
     "ImportError": "Não foi possível importar esse nome. Confira se ele existe no módulo indicado.",
     "FileNotFoundError": "Arquivo não encontrado. Confira o nome e a extensão; os arquivos disponíveis aparecem acima do editor.",
     "RecursionError": "A função chamou a si mesma vezes demais. Falta um caso base que pare a recursão?",
@@ -309,6 +309,10 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
     tests = json.loads(tests_json)
     feed = iter(json.loads(stdin_json))
     _prepare_dir(json.loads(files_json))
+    if "matplotlib" in sys.modules:
+        # cada execução começa com o visual padrão (sns.set_theme e rcParams não vazam entre exercícios)
+        import matplotlib
+        matplotlib.rcdefaults()
     buf = io.StringIO()
 
     def _input(prompt=""):
@@ -340,6 +344,8 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
         ns["_out"] = out
         ns["_src"] = code
         ns["_erro"] = error["type"] if error else None
+        # título de um gráfico em qualquer posição (set_title(..., loc="left") não aparece em get_title())
+        ns["titulo"] = lambda ax: " ".join(ax.get_title(loc=l) for l in ("left", "center", "right")).strip()
         for _alias, _mod in (("np", "numpy"), ("pd", "pandas")):
             if _alias not in ns and _mod in sys.modules:
                 ns[_alias] = sys.modules[_mod]
@@ -387,6 +393,13 @@ async def _ensaio_run(code, tests_json, stdin_json, files_json):
           messageCallback: (m) => { if (/Loading/.test(m)) postMessage({ type: "status", id, text: m }); },
           errorCallback: () => {},
         });
+        // seaborn não vem com o Pyodide: é Python puro, instalado do PyPI com o micropip na primeira vez
+        if (/^\\s*(import|from)\\s+seaborn\\b/m.test(all) && !self.__seaborn) {
+          postMessage({ type: "status", id, text: "Loading seaborn" });
+          await py.loadPackage(["micropip", "matplotlib", "pandas", "scipy"], { errorCallback: () => {} });
+          await py.runPythonAsync("import micropip\\nawait micropip.install('seaborn==0.13.2')");
+          self.__seaborn = true;
+        }
         // pandas usa o SciPy por dentro em algumas funções, sem import explícito
         if (/spearman|kendall|interpolate\\(\\s*method=["'](?:spline|polynomial)/.test(all)) {
           await py.loadPackage("scipy", { messageCallback: (m) => { if (/Loading/.test(m)) postMessage({ type: "status", id, text: m }); }, errorCallback: () => {} });

@@ -70,11 +70,13 @@
     { id: "trilha-completa", nome: "Tese defendida", desc: "Conclua todos os módulos de uma trilha.", test: (s) => s.doneTracks.length >= 1 },
     { id: "sql-primeira", nome: "Primeira consulta", desc: "Resolva o seu primeiro exercício de SQL.", test: (s) => s.sqlSolved >= 1 },
     { id: "sql-completa", nome: "Consulta afiada", desc: "Conclua a trilha de SQL.", test: (s) => s.doneTracks.includes("sql") },
+    { id: "primeiro-grafico", nome: "Primeiro gráfico", desc: "Resolva o seu primeiro exercício de Visualização de dados.", test: (s) => (s.solvedTrack.visualizacao || 0) >= 1 },
+    { id: "visualizacao-completa", nome: "Contador de histórias", desc: "Conclua a trilha de Visualização de dados.", test: (s) => s.doneTracks.includes("visualizacao") },
     { id: "primeira-estatistica", nome: "Com intervalo de confiança", desc: "Resolva o seu primeiro exercício de Estatística.", test: (s) => (s.solvedTrack.estatistica || 0) >= 1 },
     { id: "estatistica-completa", nome: "Estatisticamente significativo", desc: "Conclua a trilha de Estatística.", test: (s) => s.doneTracks.includes("estatistica") },
     { id: "primeiro-modelo", nome: "Primeiro modelo", desc: "Resolva o seu primeiro exercício de Machine Learning.", test: (s) => (s.solvedTrack.ml || 0) >= 1 },
     { id: "ml-completa", nome: "Modelo em produção", desc: "Conclua a trilha de Machine Learning.", test: (s) => s.doneTracks.includes("ml") },
-    { id: "cientista-dados", nome: "Cientista de dados", desc: "Conclua as quatro etapas principais da rota: Python, dados e SQL, Estatística e Machine Learning.", test: (s) => s.rotaCompleta },
+    { id: "cientista-dados", nome: "Cientista de dados", desc: "Conclua as cinco etapas principais da rota: Python, dados e SQL, visualização, Estatística e Machine Learning.", test: (s) => s.rotaCompleta },
     { id: "duas-trilhas", nome: "Bilíngue", desc: "Conclua um módulo em duas trilhas diferentes.", test: (s) => new Set(s.doneModules.map((id) => (Ensaio.modulesById[id] || {}).trilha)).size >= 2 },
   ];
 

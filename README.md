@@ -1,6 +1,6 @@
 # Level Code · Caderno de estudos
 
-Um caderno de estudos gamificado que roda inteiro no navegador, inclusive no celular. O objetivo é preparar um **cientista de dados**. São seis trilhas: **Python**, **SQL**, **Estatística**, **Machine Learning**, **Linux e terminal** e **Git e GitHub**, organizadas numa rota recomendada. O código é executado com o [Pyodide](https://pyodide.org) (Python, SQLite, NumPy, pandas, SciPy, statsmodels e scikit-learn no navegador), e as trilhas de terminal usam um bash, um Git e um GitHub simulados, também no navegador. Os exercícios são corrigidos por testes automáticos e o progresso fica salvo no próprio navegador. Não há servidor nem login.
+Um caderno de estudos gamificado que roda inteiro no navegador, inclusive no celular. O objetivo é preparar um **cientista de dados**. São sete trilhas: **Python**, **SQL**, **Visualização de dados**, **Estatística**, **Machine Learning**, **Linux e terminal** e **Git e GitHub**, organizadas numa rota recomendada. O código é executado com o [Pyodide](https://pyodide.org) (Python, SQLite, NumPy, pandas, matplotlib, seaborn, SciPy, statsmodels e scikit-learn no navegador), e as trilhas de terminal usam um bash, um Git e um GitHub simulados, também no navegador. Os exercícios são corrigidos por testes automáticos e o progresso fica salvo no próprio navegador. Não há servidor nem login.
 
 ## Como abrir
 
@@ -38,9 +38,10 @@ As telas **Hoje** e **Trilhas** mostram a rota recomendada, com o progresso de c
 
 1. **Programar em Python**: Python, módulos 1 a 6.
 2. **Manipular dados**: Python para dados (módulo 7) e a trilha de SQL.
-3. **Estatística**: a trilha de Estatística.
-4. **Machine Learning**: a trilha de Machine Learning.
-5. **Ferramentas de trabalho**, em paralelo: Linux e terminal, Git e GitHub e Python, módulo 8.
+3. **Visualizar e comunicar**: a trilha de Visualização de dados.
+4. **Estatística**: a trilha de Estatística.
+5. **Machine Learning**: a trilha de Machine Learning.
+6. **Ferramentas de trabalho**, em paralelo: Linux e terminal, Git e GitHub e Python, módulo 8.
 
 A rota é uma recomendação: todas as trilhas continuam abertas. Ela fica em `content/trilhas.js` (`Ensaio.rota`).
 
@@ -70,6 +71,20 @@ Os exercícios rodam num banco SQLite fictício de compras, com as tabelas `forn
 | 4 | Subconsultas, CTEs (WITH) e funções de janela (ROW_NUMBER, RANK, LAG, acumulados) | 5 | 20 | 2 |
 | 5 | Modelar e modificar: CREATE TABLE e restrições, INSERT, UPDATE, DELETE, transações, índices, views e SQL no Python | 5 | 20 | 2 |
 | | **Total** | **25** | **100** | **10** |
+
+### Visualização de dados
+
+Usa matplotlib, os gráficos do pandas e seaborn, com as mesmas bases fictícias de entregas, vendas e clientes. Os testes conferem o próprio gráfico: tipo, dados desenhados, cores, títulos, rótulos e legendas.
+
+| # | Módulo | Lições | Exercícios | Desafios |
+|---|---|---|---|---|
+| 1 | Fundamentos do matplotlib: figura e eixos, linha, barras, dispersão e histograma, rótulos e formatadores, painéis e exportação | 4 | 16 | 2 |
+| 2 | Escolher o gráfico certo: comparar categorias, distribuições, relações, tempo e composição (e por que evitar pizza) | 4 | 16 | 2 |
+| 3 | Gráficos estatísticos com seaborn: barras com IC, distribuições por categoria, regressão, mapas de calor e facetas | 4 | 16 | 2 |
+| 4 | Design e storytelling: clareza, cor com propósito e acessível, anotações e títulos-conclusão, gráficos enganosos | 4 | 16 | 2 |
+| | **Total** | **16** | **64** | **8** |
+
+> O seaborn não vem com o Pyodide: na primeira vez que um código o importa, o app o instala do PyPI com o `micropip` (precisa de internet). Depois ele fica guardado no navegador.
 
 ### Estatística
 
@@ -123,7 +138,7 @@ O Git simulado responde com as mesmas mensagens do Git de verdade (em inglês). 
 
 > O terminal simulado cobre os comandos e opções mais usados, mas não tudo. Alguns recursos ficam de fora, como `git rebase`, editores interativos (nano, vim), rede (curl) e `sudo`. Quando um comando não é suportado, o terminal avisa.
 
-**No total:** 6 trilhas, 29 módulos, 140 lições, 560 exercícios e 59 desafios.
+**No total:** 7 trilhas, 33 módulos, 156 lições, 624 exercícios e 67 desafios.
 
 Os tipos de exercício são: múltipla escolha, prever a saída, completar o código, corrigir um código com erro e escrever do zero. Os de código são corrigidos por testes, e cada teste que falha explica o que era esperado.
 
@@ -152,7 +167,7 @@ Refazer um exercício já resolvido não dá XP. Dicas são progressivas: a prim
 
 **Repetição espaçada:** cada exercício resolvido volta para revisão em 1 dia. A cada acerto na revisão, o intervalo cresce para 3, 7, 15 e 30 dias. Se você errar, ele volta para o começo: reaparece no dia seguinte.
 
-**Conquistas:** 27 marcos, entre eles primeiro acerto, primeira lição, primeiro módulo, 10 acertos de primeira, 50, 100 e 200 exercícios, sequências de 3, 7 e 30 dias, 25 e 100 revisões, primeiro desafio, nível 5, primeira consulta SQL, primeiro exercício de Estatística, primeiro modelo de Machine Learning, trilhas de SQL, Estatística e Machine Learning completas, módulos concluídos em duas trilhas e **Cientista de dados**, por concluir as quatro etapas principais da rota.
+**Conquistas:** 29 marcos, entre eles primeiro acerto, primeira lição, primeiro módulo, 10 acertos de primeira, 50, 100 e 200 exercícios, sequências de 3, 7 e 30 dias, 25 e 100 revisões, primeiro desafio, nível 5, primeira consulta SQL, primeiro gráfico, trilha de Visualização completa, primeiro exercício de Estatística, primeiro modelo de Machine Learning, trilhas de SQL, Estatística e Machine Learning completas, módulos concluídos em duas trilhas e **Cientista de dados**, por concluir as cinco etapas principais da rota.
 
 O painel **Progresso** mostra XP, nível, sequência, atividade das últimas 16 semanas, taxa de acerto por módulo, temas que precisam de reforço (lições com menos de 65% de acerto) e conquistas.
 
@@ -208,6 +223,7 @@ Ensaio.modulo((r) => ({          // r é String.raw: use r`...` para blocos de c
 - **IDs:** os exercícios são identificados pela posição dentro da lição. Para não bagunçar o progresso salvo, acrescente exercícios novos no fim da lista.
 - **Módulo novo:** crie o arquivo em `content/` e acrescente uma linha `<script src="content/...">` em `index.html` e em `validar.html`.
 - **Trilha nova:** acrescente a trilha em `content/trilhas.js` e crie os módulos com `trilha: "id-da-trilha"`.
+- **Gráficos nos testes:** as figuras ficam disponíveis para os testes antes de serem fechadas. Confira o gráfico pelos objetos do matplotlib: `ax.patches` (barras e histogramas), `ax.get_lines()`, `ax.collections` (dispersões e mapas de calor), `ax.texts` (rótulos e anotações), `ax.get_legend()` e `ax.spines`. Use `titulo(ax)` em vez de `ax.get_title()`, porque ele também encontra títulos alinhados à esquerda ou à direita. Rótulos de eixos categóricos só existem depois de `ax.figure.canvas.draw()`. O seaborn cria linhas vazias para a legenda: filtre as linhas sem dados.
 - **Pacotes:** o app instala os pacotes do Pyodide a partir dos `import` do código e dos testes (scipy, statsmodels, sklearn…). Funções do pandas que dependem do SciPy sem importá-lo (como `corr(method='spearman')`) também são reconhecidas.
 
 ### Exercícios de SQL
@@ -246,6 +262,7 @@ content/sql-banco.js  banco fictício de compras para a trilha de SQL
 content/dados-ds.js   dados fictícios de Estatística e Machine Learning
 content/m1…m8-*.js    trilha de Python: lições, exercícios e desafios (dados)
 content/s1…s5-*.js    trilha de SQL
+content/v1…v4-*.js    trilha de Visualização de dados
 content/e1…e4-*.js    trilha de Estatística
 content/ml1…ml4-*.js  trilha de Machine Learning
 content/l1…l4-*.js    trilha de Linux e terminal

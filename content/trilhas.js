@@ -16,8 +16,17 @@ Ensaio.trilha({
 });
 
 Ensaio.trilha({
-  id: "estatistica",
+  id: "visualizacao",
   ordem: 3,
+  titulo: "Visualização de dados",
+  linguagem: "python",
+  antes: "Python até o módulo 7 (Python para dados).",
+  resumo: "Gráficos que respondem perguntas: matplotlib, gráficos do pandas e seaborn, a escolha do gráfico certo, gráficos estatísticos e facetas, e design e storytelling para comunicar resultados.",
+});
+
+Ensaio.trilha({
+  id: "estatistica",
+  ordem: 4,
   titulo: "Estatística",
   linguagem: "python",
   antes: "Python até o módulo 7 (Python para dados).",
@@ -26,7 +35,7 @@ Ensaio.trilha({
 
 Ensaio.trilha({
   id: "ml",
-  ordem: 4,
+  ordem: 5,
   titulo: "Machine Learning",
   linguagem: "python",
   antes: "Python para dados e a trilha de Estatística.",
@@ -35,7 +44,7 @@ Ensaio.trilha({
 
 Ensaio.trilha({
   id: "linux",
-  ordem: 5,
+  ordem: 6,
   titulo: "Linux e terminal",
   linguagem: "shell",
   resumo: "Navegar, organizar e processar arquivos pela linha de comando, permissões, processos e scripts de automação, num terminal simulado.",
@@ -43,7 +52,7 @@ Ensaio.trilha({
 
 Ensaio.trilha({
   id: "git",
-  ordem: 6,
+  ordem: 7,
   titulo: "Git e GitHub",
   linguagem: "shell",
   resumo: "Versionar projetos com Git (commits, branches, merge, desfazer mudanças) e colaborar no GitHub com push, pull, pull requests e issues.",
@@ -65,6 +74,12 @@ Ensaio.rota = [
     titulo: "Manipular dados",
     texto: "NumPy, pandas e gráficos para limpar, combinar e resumir dados, e SQL para buscá-los num banco.",
     modulos: ["m7", "s1", "s2", "s3", "s4", "s5"],
+  },
+  {
+    id: "visualizacao",
+    titulo: "Visualizar e comunicar",
+    texto: "Escolher o gráfico certo, explorar dados com matplotlib e seaborn e contar uma história clara com eles.",
+    modulos: ["v1", "v2", "v3", "v4"],
   },
   {
     id: "estatistica",

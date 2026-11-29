@@ -4,7 +4,7 @@
  * - Bibliotecas externas (Pyodide, pacotes Python, CodeMirror, fontes): cache primeiro.
  */
 const CACHE = "ensaio-v1";
-const EXTERNOS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
+const EXTERNOS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com", "pypi.org", "files.pythonhosted.org"];
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
